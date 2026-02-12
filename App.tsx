@@ -1,20 +1,30 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import {
+  NavigationContainer,
+  DefaultTheme,
+  DarkTheme,
+} from "@react-navigation/native";
+
+import { useThemeStore } from "./src/stores/useThemeStore";
+import { AuthProvider } from "./src/context/AuthProvider";
+import RootNavigator from "./src/navigation/RootNavigator";
+import CustomAlert from "./src/components/modals/Alert";
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import { BottomSheetModalProvider } from "@gorhom/bottom-sheet";
 
 export default function App() {
+  const { dark } = useThemeStore();
+
   return (
-    <View style={styles.container}>
-      <Text>Open up App.tsx to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <GestureHandlerRootView style={{ flex: 1 }}>
+      <BottomSheetModalProvider>
+
+        <AuthProvider>
+          <NavigationContainer theme={dark ? DarkTheme : DefaultTheme}>
+            <RootNavigator />
+          </NavigationContainer>
+          <CustomAlert />
+        </AuthProvider>
+      </BottomSheetModalProvider>
+    </GestureHandlerRootView>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
